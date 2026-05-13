@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Foods — Fine Dine Family Restaurant, Jahangirabad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Tenor+Sans&family=Cinzel+Decorative:wght@400;700;900&family=DM+Serif+Display:ital@0;1&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --g1: #C9A84C;
+  --g2: #E8C96B;
+  --g3: #9B7B2E;
+  --g4: #F5E6B8;
+  --black: #080808;
+  --dark: #0F0F0F;
+  --dark2: #161616;
+  --dark3: #1E1E1E;
+  --off: #FAF8F3;
+  --cream: #F2EAD8;
+  --text: #E8E0D0;
+  --muted: #8A8070;
+  --border: rgba(201,168,76,0.15);
+  --glow: rgba(201,168,76,0.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--black);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+#cursor {
+  width: 12px; height: 12px;
+  background: var(--g1);
+  border-radius: 50%;
+  position: fixed; z-index: 99999;
+  pointer-events: none;
+  mix-blend-mode: normal;
+  transition: transform 0.2s, width 0.3s, height 0.3s, opacity 0.3s;
+  transform: translate(-50%, -50%);
+}
+#cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  position: fixed; z-index: 99998;
+  pointer-events: none;
+  transition: left 0.12s ease-out, top 0.12s ease-out, transform 0.3s, width 0.3s, height 0.3s;
+  transform: translate(-50%, -50%);
+}
+#cursor.hovered { width: 6px; height: 6px; background: var(--g2); }
+#cursor-ring.hovered { width: 56px; height: 56px; border-color: var(--g1); }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--g3); border-radius: 2px; }
+
+/* TYPOGRAPHY */
+.f-play  { font-family: 'Playfair Display', serif; }
+.f-cin   { font-family: 'Cinzel Decorative', serif; }
+.f-dm    { font-family: 'DM Serif Display', serif; }
+.f-tenor { font-family: 'Tenor Sans', sans-serif; }
+
+/* GOLD TEXT */
+.gold {
+  background: linear-gradient(135deg, var(--g3) 0%, var(--g2) 45%, var(--g1) 60%, var(--g3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gold-solid { color: var(--g1); }
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 9997; opacity: 0.5;
+}
+
+/* ================ PROMO BAR ================ */
+.promo-bar {
+  background: linear-gradient(90deg, var(--g3), var(--g1), var(--g2), var(--g1), var(--g3));
+  background-size: 300% 100%;
+  animation: shimmer-bar 6s linear infinite;
+  padding: 10px; overflow: hidden; position: relative; z-index: 200;
+}
+@keyframes shimmer-bar { 0%{background-position:0%} 100%{background-position:300%} }
+.promo-text {
+  display: inline-block;
+  animation: scroll-promo 30s linear infinite;
+  white-space: nowrap;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 11px;
+  color: var(--black);
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+@keyframes scroll-promo { 0%{transform:translateX(100vw)} 100%{transform:translateX(-100%)} }
+
+/* ================ NAVBAR ================ */
+#nav {
+  position: fixed; top: 32px; left: 0; right: 0; z-index: 1000;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#nav.scrolled {
+  top: 0;
+  background: rgba(8,8,8,0.92);
+  backdrop-filter: blur(30px) saturate(1.5);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 0 60px rgba(201,168,76,0.05);
+}
+.nav-inner {
+  max-width: 1400px; margin: 0 auto;
+  padding: 16px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 14px;
+}
+.logo-emblem {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--dark2);
+  border: 1.5px solid var(--g1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 0 20px rgba(201,168,76,0.2);
+  position: relative; overflow: hidden;
+  transition: transform 0.4s;
+}
+.logo-emblem::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: conic-gradient(from 0deg, transparent, rgba(201,168,76,0.1), transparent);
+  animation: spin-glow 4s linear infinite;
+}
+@keyframes spin-glow { to { transform: rotate(360deg); } }
+.logo-emblem:hover { transform: scale(1.08) rotate(5deg); }
+.logo-text .name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 14px; font-weight: 700;
+  background: linear-gradient(135deg, var(--g3), var(--g2), var(--g1));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 3px;
+}
+.logo-text .tagline {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 9px; letter-spacing: 2.5px;
+  color: var(--muted); margin-top: 2px;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 11px; letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--g1);
+  transform: scaleX(0);
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: left;
+}
+.nav-links a:hover { color: var(--g2); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  display: flex; align-items: center; gap: 12px;
+}
+.btn-wa {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 24px;
+  background: #25D366;
+  color: white; font-size: 12px;
+  font-family: 'Jost', sans-serif;
+  font-weight: 600; letter-spacing: 1px;
+  border-radius: 50px; border: none; cursor: none;
+  transition: all 0.3s;
+  box-shadow: 0 0 20px rgba(37,211,102,0.3);
+  text-decoration: none;
+}
+.btn-wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+  background: #1db954;
+}
+.btn-cart {
+  position: relative;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--g1); font-size: 18px;
+  width: 44px; height: 44px; border-radius: 50%;
+  cursor: none; transition: all 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+.btn-cart:hover {
+  border-color: var(--g1);
+  box-shadow: 0 0 20px var(--glow);
+  transform: scale(1.08);
+}
+.cart-badge {
+  position: absolute; top: -5px; right: -5px;
+  background: #E53E3E; color: white;
+  width: 20px; height: 20px; border-radius: 50%;
+  font-size: 10px; font-weight: 700;
+  display: none; align-items: center; justify-content: center;
+  border: 2px solid var(--black);
+}
+.hamburger {
+  display: none; background: none; border: 1px solid var(--border);
+  color: var(--g1); padding: 8px 12px; border-radius: 8px; cursor: none;
+  font-size: 18px;
+}
+.mobile-nav {
+  display: none;
+  background: rgba(8,8,8,0.97);
+  backdrop-filter: blur(30px);
+  border-top: 1px solid var(--border);
+  padding: 20px 24px;
+}
+.mobile-nav a {
+  display: block; padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--muted);
+  text-decoration: none;
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 13px; letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.mobile-nav a:hover { color: var(--g2); }
+
+/* ================ HERO ================ */
+#hero {
+  min-height: 100vh;
+  background: var(--black);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  padding-top: 80px;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 80% at 10% 90%, rgba(201,168,76,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 90% 10%, rgba(201,168,76,0.03) 0%, transparent 50%);
+}
+.hero-rings {
+  position: absolute; right: -200px; top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.08);
+  transform: translate(-50%, -50%);
+  animation: ring-pulse 6s ease-in-out infinite;
+}
+.ring:nth-child(1) { width: 500px; height: 500px; animation-delay: 0s; }
+.ring:nth-child(2) { width: 700px; height: 700px; animation-delay: 0.8s; }
+.ring:nth-child(3) { width: 900px; height: 900px; animation-delay: 1.6s; }
+.ring:nth-child(4) { width: 1100px; height: 1100px; animation-delay: 2.4s; }
+@keyframes ring-pulse {
+  0%,100% { opacity: 0.4; transform: translate(-50%,-50%) scale(1); }
+  50% { opacity: 0.8; transform: translate(-50%,-50%) scale(1.02); }
+}
+
+/* Floating particles */
+.particle {
+  position: absolute; border-radius: 50%;
+  background: var(--g1); opacity: 0;
+  animation: float-particle linear infinite;
+  pointer-events: none;
+}
+@keyframes float-particle {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+
+.hero-inner {
+  max-width: 1400px; margin: 0 auto; padding: 0 40px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: center; position: relative; z-index: 2;
+}
+.hero-overline {
+  display: inline-flex; align-items: center; gap: 12px;
+  background: rgba(201,168,76,0.05);
+  border: 1px solid rgba(201,168,76,0.2);
+  padding: 8px 20px; border-radius: 50px;
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--g2); margin-bottom: 32px;
+  animation: fade-up 1s ease both 0.3s;
+}
+.hero-overline::before {
+  content: '';
+  width: 20px; height: 1px; background: var(--g1);
+}
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 6vw, 86px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  color: var(--cream);
+  animation: fade-up 1s ease both 0.5s;
+}
+.hero-h1 .italic { font-style: italic; color: var(--g1); }
+.hero-sub {
+  font-size: 16px; line-height: 1.8; color: var(--muted);
+  max-width: 480px; margin: 24px 0 40px;
+  animation: fade-up 1s ease both 0.7s;
+}
+.hero-actions {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  animation: fade-up 1s ease both 0.9s;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, var(--g3) 0%, var(--g1) 50%, var(--g2) 100%);
+  color: var(--black); font-weight: 700; font-size: 13px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  border-radius: 50px; border: none; cursor: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 30px rgba(201,168,76,0.35);
+  text-decoration: none;
+  position: relative; overflow: hidden;
+}
+.btn-primary::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--g2), var(--g3));
+  opacity: 0; transition: opacity 0.3s;
+}
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 50px rgba(201,168,76,0.5);
+}
+.btn-primary span { position: relative; z-index: 1; }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 36px;
+  background: transparent;
+  border: 1.5px solid rgba(201,168,76,0.4);
+  color: var(--g1); font-size: 13px;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  border-radius: 50px; cursor: none;
+  transition: all 0.4s;
+  font-family: 'Tenor Sans', sans-serif;
+}
+.btn-outline:hover {
+  background: rgba(201,168,76,0.05);
+  border-color: var(--g1);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(201,168,76,0.15);
+}
+.hero-stats {
+  display: flex; gap: 40px; margin-top: 56px;
+  animation: fade-up 1s ease both 1.1s;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+.stat-num {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 28px; font-weight: 700;
+  background: linear-gradient(135deg, var(--g3), var(--g2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-label { font-size: 11px; letter-spacing: 2px; color: var(--muted); margin-top: 4px; text-transform: uppercase; }
+
+/* HERO VISUAL */
+.hero-visual {
+  display: flex; justify-content: center; align-items: center;
+  animation: fade-up 1.2s ease both 0.4s;
+}
+.hero-plate-wrap {
+  position: relative; width: 420px; height: 420px;
+}
+.plate-outer {
+  width: 420px; height: 420px; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.2);
+  position: absolute; top: 0; left: 0;
+  animation: slow-spin 30s linear infinite;
+}
+.plate-outer::before {
+  content: '';
+  position: absolute; inset: 20px;
+  border-radius: 50%;
+  border: 1px dashed rgba(201,168,76,0.1);
+}
+.plate-mid {
+  width: 320px; height: 320px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+  border: 2px solid rgba(201,168,76,0.25);
+  position: absolute; top: 50px; left: 50px;
+  box-shadow: inset 0 0 60px rgba(201,168,76,0.05), 0 20px 80px rgba(0,0,0,0.5);
+  animation: slow-spin 20s linear infinite reverse;
+}
+.plate-inner {
+  width: 220px; height: 220px; border-radius: 50%;
+  background: linear-gradient(135deg, #1A1400, #0D0B00);
+  border: 3px solid var(--g1);
+  position: absolute; top: 100px; left: 100px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 0 60px rgba(201,168,76,0.2), inset 0 0 40px rgba(201,168,76,0.05);
+}
+@keyframes slow-spin { to { transform: rotate(360deg); } }
+.plate-emoji { font-size: 56px; margin-bottom: 8px; }
+.plate-brand {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 11px; letter-spacing: 3px;
+  background: linear-gradient(135deg, var(--g3), var(--g2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-align: center;
+}
+
+/* Orbit badges */
+.orbit-badge {
+  position: absolute; background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 14px; padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  animation: float-badge 3s ease-in-out infinite;
+  white-space: nowrap;
+}
+.orbit-badge:nth-child(1) { top: 10px; left: -40px; animation-delay: 0s; }
+.orbit-badge:nth-child(2) { bottom: 40px; right: -50px; animation-delay: 1.5s; }
+.orbit-badge:nth-child(3) { top: 50%; right: -80px; animation-delay: 0.8s; }
+@keyframes float-badge {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.badge-icon { font-size: 18px; }
+.badge-title { font-size: 12px; font-weight: 600; color: var(--cream); line-height: 1.2; }
+.badge-sub { font-size: 10px; color: var(--muted); }
+
+/* ================ SECTION COMMON ================ */
+.section {
+  padding: 100px 40px;
+  position: relative;
+}
+.section-inner { max-width: 1400px; margin: 0 auto; }
+.sec-label {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+}
+.sec-label::before, .sec-label::after {
+  content: ''; height: 1px; background: linear-gradient(90deg, transparent, var(--g1), transparent);
+}
+.sec-label::before { width: 40px; }
+.sec-label::after { flex: 1; max-width: 60px; }
+.sec-label span {
+  font-family: 'Tenor Sans', sans-serif;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--g1);
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--cream);
+}
+
+/* REVEAL ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-left.in { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal-right.in { opacity: 1; transform: translateX(0); }
+.reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-scale.in { opacity: 1; transform: scale(1); }
+
+/* ================ FEATURES ================ */
+.features-section {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.features-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+  background: var(--border);
+}
+.feature-card {
+  background: var(--dark2);
+  padding: 48px 32px; text-align: center;
+  position: relative; overflow: hidden;
+  transition: background 0.4s;
+}
+.feature-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.05), transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+.feature-card:hover::before { opacity: 1; }
+.feature-card:hover { background: rgba(30,20,5,0.8); }
+.feat-icon-wrap {
+  width: 64px; height: 64px; border-radius: 20px;
+  background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.03));
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin: 0 auto 20px;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.feature-card:hover .feat-icon-wrap {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(201,168,76,0.2);
+}
+.feat-title { font-weight: 600; font-size: 16px; color: var(--cream); margin-bottom: 8px; }
+.feat-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* ================ ABOUT ================ */
+.about-section { background: var(--black); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-visual {
+  position: relative;
+}
+.about-mosaic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 200px 200px;
+  gap: 12px; border-radius: 24px; overflow: hidden;
+}
+.mosaic-cell {
+  background: var(--dark2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; border-radius: 12px;
+  position: relative; overflow: hidden;
+  transition: transform 0.4s;
+  cursor: default;
+}
+.mosaic-cell::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+.mosaic-cell:hover::after { opacity: 1; }
+.mosaic-cell:hover { transform: scale(1.03); }
+.mosaic-cell:first-child { grid-row: span 2; font-size: 64px; }
+
+.about-tag {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 28px; text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.tag-num { font-family: 'Cinzel Decorative', serif; font-size: 32px; color: var(--g1); display: block; }
+.tag-text { font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+
+.about-body p { color: var(--muted); line-height: 1.9; margin-bottom: 20px; font-size: 15px; }
+.about-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 32px 0; }
+.chip {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.05);
+  border: 1px solid var(--border);
+  padding: 10px 18px; border-radius: 50px;
+  font-size: 13px; color: var(--g2);
+  font-family: 'Tenor Sans', sans-serif;
+  letter-spacing: 1px;
+  transition: all 0.3s;
+}
+.chip:hover {
+  background: rgba(201,168,76,0.1);
+  border-color: rgba(201,168,76,0.4);
+  transform: translateY(-2px);
+}
+
+/* ================ MENU ================ */
+.menu-section { background: var(--dark); }
+.menu-tabs {
+  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px;
+  margin-bottom: 48px; scrollbar-width: none;
+}
+.menu-tabs::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 10px 22px; border-radius: 50px;
+  font-size: 12px; font-family: 'Tenor Sans', sans-serif;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  background: var(--dark2); border: 1px solid var(--border);
+  color: var(--muted); cursor: none;
+  transition: all 0.3s; white-space: nowrap;
+}
+.tab:hover { color: var(--g2); border-color: rgba(201,168,76,0.3); }
+.tab.active {
+  background: linear-gradient(135deg, var(--g3), var(--g1));
+  border-color: transparent;
+  color: var(--black); font-weight: 700;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+}
+.menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.menu-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 28px;
+  position: relative; overflow: hidden;
+  transition: all 0.4s;
+}
+.menu-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(201,168,76,0.04), transparent);
+  opacity: 0; transition: opacity 0.4s;
+}
+.menu-card:hover::before { opacity: 1; }
+.menu-card:hover {
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.card-head {
+  display: flex; align-items: center; gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.card-head-emoji { font-size: 28px; }
+.card-head-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 700; color: var(--cream);
+}
+.card-head-count { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+.menu-item-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: all 0.2s;
+}
+.menu-item-row:last-child { border-bottom: none; }
+.menu-item-row:hover { padding-left: 4px; }
+.menu-item-row:hover .mi-name { color: var(--g2); }
+.mi-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+.mi-emoji { font-size: 16px; flex-shrink: 0; }
+.mi-name { font-size: 14px; color: var(--text); line-height: 1.3; }
+.veg-dot {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px;
+  border: 1.5px solid #22c55e; border-radius: 3px;
+  flex-shrink: 0;
+}
+.veg-dot::after { content: '●'; font-size: 7px; color: #22c55e; }
+.mi-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.mi-price {
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.15);
+  color: var(--g2); font-size: 12px; font-weight: 600;
+  padding: 4px 12px; border-radius: 20px; white-space: nowrap;
+}
+.add-btn {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--g3), var(--g1));
+  color: var(--black); font-size: 18px; font-weight: 700;
+  border: none; cursor: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s; flex-shrink: 0;
+  line-height: 1;
+}
+.add-btn:hover { transform: scale(1.15); box-shadow: 0 4px 15px rgba(201,168,76,0.4); }
+.qty-ctrl { display: flex; align-items: center; gap: 6px; }
+.qty-btn {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--dark3);
+  color: var(--text); font-size: 14px; cursor: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.qty-btn:hover { border-color: var(--g1); color: var(--g1); }
+.qty-num { font-size: 14px; font-weight: 700; min-width: 18px; text-align: center; color: var(--g2); }
+/* Full-width category header */
+.menu-cat-header {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(201,168,76,0.02));
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 16px; padding: 24px 28px;
+  display: flex; align-items: center; gap: 16px;
+}
+
+/* ================ THALI BANNER ================ */
+.thali-section {
+  background: linear-gradient(135deg, #0A0800, #120E00, #0A0800);
+  border-top: 1px solid rgba(201,168,76,0.2);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  padding: 80px 40px;
+  position: relative; overflow: hidden;
+}
+.thali-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(201,168,76,0.06), transparent);
+  pointer-events: none;
+}
+.thali-cards { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin: 48px 0; }
+.thali-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 24px; padding: 40px 36px; text-align: center;
+  min-width: 200px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative; overflow: hidden;
+}
+.thali-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--g3), var(--g1), var(--g2));
+  transform: scaleX(0);
+  transition: transform 0.4s;
+}
+.thali-card:hover::after { transform: scaleX(1); }
+.thali-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(201,168,76,0.4);
+  box-shadow: 0 20px 60px rgba(201,168,76,0.15);
+}
+.thali-card.featured {
+  border-color: rgba(201,168,76,0.4);
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+}
+.thali-emoji { font-size: 48px; margin-bottom: 16px; }
+.thali-name { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--cream); margin-bottom: 8px; }
+.thali-price { font-family: 'Cinzel Decorative', serif; font-size: 28px; color: var(--g1); margin-bottom: 12px; }
+.thali-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ================ CART PANEL ================ */
+#cart-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 4000; opacity: 0; pointer-events: none;
+  transition: opacity 0.4s;
+  backdrop-filter: blur(8px);
+}
+#cart-overlay.show { opacity: 1; pointer-events: all; }
+#cart-panel {
+  position: fixed; right: -480px; top: 0; bottom: 0;
+  width: min(480px, 100vw);
+  background: var(--dark2);
+  z-index: 4001;
+  transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex; flex-direction: column;
+  border-left: 1px solid var(--border);
+}
+#cart-panel.open { right: 0; }
+.cart-head {
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-title { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--cream); }
+.cart-subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.cart-close {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  color: var(--muted); font-size: 16px; cursor: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s;
+}
+.cart-close:hover { background: rgba(255,255,255,0.1); color: var(--cream); }
+.cart-body { flex: 1; overflow-y: auto; padding: 20px 28px; }
+.cart-empty { text-align: center; padding: 60px 20px; }
+.cart-empty .empty-icon { font-size: 56px; margin-bottom: 16px; }
+.cart-empty p { color: var(--muted); font-size: 14px; }
+.cart-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.ci-info { flex: 1; min-width: 0; }
+.ci-name { font-size: 14px; color: var(--cream); line-height: 1.3; margin-bottom: 4px; }
+.ci-price { font-size: 12px; color: var(--g2); font-weight: 600; }
+.ci-total { font-size: 15px; font-weight: 700; color: var(--g1); min-width: 52px; text-align: right; }
+.cart-foot {
+  padding: 20px 28px; border-top: 1px solid var(--border);
+  display: none;
+}
+.price-row { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+.price-row.total {
+  font-size: 18px; font-weight: 700; color: var(--cream);
+  border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px;
+}
+.price-row.total span:last-child { color: var(--g1); }
+.delivery-note {
+  padding: 12px 16px; border-radius: 12px; margin: 16px 0;
+  background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.15);
+  font-size: 12px; color: var(--g2); text-align: center; line-height: 1.5;
+}
+.delivery-note.free { background: rgba(34,197,94,0.06); border-color: rgba(34,197,94,0.2); color: #4ade80; }
+.wa-order-btn {
+  width: 100%; padding: 18px;
+  background: linear-gradient(135deg, #128C7E, #25D366, #128C7E);
+  background-size: 200% 100%;
+  color: white; font-size: 15px; font-weight: 700;
+  border-radius: 16px; border: none; cursor: none;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: all 0.4s;
+  letter-spacing: 0.5px;
+  animation: wa-shimmer 3s linear infinite;
+}
+@keyframes wa-shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+.wa-order-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(37,211,102,0.4);
+}
+.wa-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 10px; }
+
+/* ================ TRACKING SECTION ================ */
+.track-section {
+  background: var(--black);
+  padding: 80px 40px;
+}
+.track-inner {
+  max-width: 900px; margin: 0 auto;
+}
+#map-container {
+  width: 100%; height: 400px;
+  border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+  background: #0F0D08;
+}
+#map-container iframe {
+  width: 100%; height: 100%; border: none;
+}
+.map-overlay-badge {
+  position: absolute; top: 16px; left: 16px; z-index: 10;
+  background: rgba(8,8,8,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+}
+.map-pulse { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; position: relative; }
+.map-pulse::after {
+  content: ''; position: absolute; inset: -4px;
+  border-radius: 50%; border: 2px solid rgba(34,197,94,0.4);
+  animation: pulse-map 1.5s ease-in-out infinite;
+}
+@keyframes pulse-map { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0;transform:scale(1.5)} }
+
+/* ORDER TRACKING MODAL */
+#track-modal {
+  display: none; position: fixed; inset: 0; z-index: 5000;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(12px);
+  align-items: center; justify-content: center; padding: 20px;
+}
+#track-modal.show { display: flex; }
+.track-modal-box {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 28px; width: 100%; max-width: 520px;
+  overflow: hidden;
+  animation: modal-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.85) translateY(30px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.tm-head {
+  padding: 28px 28px 20px;
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.tm-title { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--cream); }
+.tm-subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.tm-body { padding: 28px; }
+.bike-track {
+  height: 72px; background: var(--dark3);
+  border-radius: 14px; margin-bottom: 20px;
+  position: relative; overflow: hidden;
+  border: 1px solid var(--border);
+}
+.road-line {
+  position: absolute; bottom: 18px; left: 20px; right: 20px;
+  height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px;
+}
+.road-fill {
+  height: 100%; border-radius: 2px;
+  background: linear-gradient(90deg, var(--g3), var(--g1));
+  width: 0; transition: width 3s ease;
+}
+.bike-moji {
+  position: absolute; top: 50%; transform: translateY(-60%);
+  font-size: 28px; left: 2%;
+  transition: left 3s ease; z-index: 2;
+}
+.dest-moji {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-65%);
+  font-size: 24px; opacity: 0.5;
+}
+.eta-badge {
+  text-align: center; margin-bottom: 24px;
+  padding: 16px; background: rgba(201,168,76,0.05);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 14px;
+}
+.eta-label { font-size: 11px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+.eta-time { font-family: 'Cinzel Decorative', serif; font-size: 26px; color: var(--g1); }
+.track-steps { display: flex; flex-direction: column; gap: 0; }
+.t-step {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 14px 0; position: relative;
+}
+.t-step:not(:last-child)::after {
+  content: ''; position: absolute; left: 19px; top: 48px; bottom: -14px;
+  width: 2px; background: var(--border);
+}
+.t-step.done::after { background: linear-gradient(to bottom, var(--g1), var(--g3)); }
+.t-step.active::after { background: linear-gradient(to bottom, var(--g1), transparent); }
+.t-dot {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--dark3); color: var(--muted);
+  border: 2px solid var(--border); font-size: 16px;
+  transition: all 0.5s;
+}
+.t-step.done .t-dot {
+  background: linear-gradient(135deg, var(--g3), var(--g1));
+  color: var(--black); border-color: var(--g1);
+  box-shadow: 0 0 20px rgba(201,168,76,0.3);
+}
+.t-step.active .t-dot {
+  background: rgba(201,168,76,0.1);
+  color: var(--g1); border-color: var(--g1);
+  animation: step-pulse 1.5s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(201,168,76,0.2);
+}
+@keyframes step-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.3); }
+  50% { box-shadow: 0 0 0 10px rgba(201,168,76,0); }
+}
+.t-info .t-title { font-weight: 600; font-size: 14px; color: var(--cream); }
+.t-info .t-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.t-time { margin-left: auto; font-size: 11px; color: var(--muted); letter-spacing: 1px; white-space: nowrap; }
+.wa-call-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-top: 20px; padding: 14px;
+  background: var(--dark3); border: 1px solid var(--border);
+  border-radius: 14px; color: var(--text);
+  text-decoration: none; font-size: 14px;
+  transition: all 0.3s;
+}
+.wa-call-btn:hover { border-color: var(--g1); color: var(--g1); }
+
+/* ================ TIMINGS ================ */
+.timings-section { background: var(--dark); }
+.timings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.timing-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px;
+}
+.open-status {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 20px; border-radius: 12px; margin-bottom: 28px;
+  background: rgba(34,197,94,0.06);
+  border: 1px solid rgba(34,197,94,0.2);
+}
+.status-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+.status-dot::after {
+  /* Animated ring */
+}
+.timing-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 14px;
+}
+.timing-row:last-child { border-bottom: none; }
+.timing-day { color: var(--muted); }
+.timing-time { color: var(--g2); font-weight: 600; font-family: 'Tenor Sans', sans-serif; letter-spacing: 1px; }
+.timing-row.today .timing-day { color: var(--cream); font-weight: 600; }
+.timing-row.today .timing-time { color: var(--g1); }
+
+/* ================ FAQ ================ */
+.faq-section { background: var(--black); }
+.faq-item {
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  overflow: hidden;
+}
+.faq-q {
+  padding: 22px 0; cursor: none;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 16px; font-weight: 500; color: var(--cream);
+  gap: 20px; transition: color 0.3s;
+}
+.faq-q:hover { color: var(--g2); }
+.faq-icon {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--g1); font-size: 16px;
+  transition: all 0.4s; background: rgba(201,168,76,0.04);
+}
+.faq-q.open .faq-icon {
+  transform: rotate(45deg);
+  background: rgba(201,168,76,0.1);
+  border-color: rgba(201,168,76,0.4);
+}
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.5s ease, padding 0.4s;
+  font-size: 15px; color: var(--muted); line-height: 1.8;
+}
+.faq-a.open { max-height: 300px; padding-bottom: 20px; }
+
+/* ================ CONTACT ================ */
+.contact-section { background: var(--dark); }
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.contact-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 40px 28px; text-align: center;
+  position: relative; overflow: hidden;
+  transition: all 0.4s;
+  text-decoration: none; color: inherit; display: block;
+}
+.contact-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--g1), transparent);
+  transform: scaleX(0); transition: transform 0.4s;
+}
+.contact-card:hover::before { transform: scaleX(1); }
+.contact-card:hover {
+  border-color: rgba(201,168,76,0.3);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.contact-icon-wrap {
+  width: 72px; height: 72px; border-radius: 50%; margin: 0 auto 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.03));
+  border: 1px solid rgba(201,168,76,0.2);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.contact-card:hover .contact-icon-wrap {
+  transform: scale(1.1);
+  box-shadow: 0 10px 30px rgba(201,168,76,0.2);
+}
+.contact-card-title { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--cream); margin-bottom: 12px; }
+.contact-card p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+.contact-badge {
+  display: inline-block; margin-top: 16px;
+  padding: 8px 20px; border-radius: 50px;
+  font-size: 12px; font-weight: 600;
+  background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2);
+  color: var(--g2);
+}
+
+/* ================ REVIEWS ================ */
+.reviews-section { background: var(--black); overflow: hidden; }
+.reviews-track-outer { overflow: hidden; position: relative; }
+.reviews-track-outer::before, .reviews-track-outer::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2;
+}
+.reviews-track-outer::before { left: 0; background: linear-gradient(90deg, var(--black), transparent); }
+.reviews-track-outer::after { right: 0; background: linear-gradient(-90deg, var(--black), transparent); }
+.reviews-track {
+  display: flex; gap: 20px;
+  animation: scroll-reviews 40s linear infinite;
+  width: max-content;
+}
+@keyframes scroll-reviews {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.reviews-track:hover { animation-play-state: paused; }
+.review-card {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 28px;
+  min-width: 300px; max-width: 300px;
+  flex-shrink: 0; transition: border-color 0.3s;
+}
+.review-card:hover { border-color: rgba(201,168,76,0.3); }
+.review-stars { color: var(--g1); font-size: 14px; letter-spacing: 3px; margin-bottom: 12px; }
+.review-text { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+.review-author { font-weight: 600; font-size: 13px; color: var(--cream); }
+.review-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ================ FOOTER ================ */
+footer {
+  background: #030303;
+  border-top: 1px solid var(--border);
+  padding: 80px 40px 40px;
+}
+.footer-inner { max-width: 1400px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+.footer-brand .f-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 20px; color: var(--g1); letter-spacing: 3px; margin-bottom: 16px;
+}
+.footer-brand p { color: var(--muted); font-size: 14px; line-height: 1.8; max-width: 280px; }
+.footer-stars { color: var(--g1); font-size: 20px; margin: 16px 0 4px; }
+.footer-stars-label { font-size: 12px; color: var(--muted); }
+.footer-heading { font-family: 'Tenor Sans', sans-serif; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--g2); margin-bottom: 20px; }
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 12px; }
+.footer-links a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color 0.3s; }
+.footer-links a:hover { color: var(--g2); }
+.footer-info-item { display: flex; gap: 10px; margin-bottom: 12px; font-size: 14px; color: var(--muted); }
+.fi-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 28px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 13px; color: var(--muted); }
+
+/* ================ FLOATING ================ */
+#float-cart {
+  position: fixed; bottom: 32px; right: 32px; z-index: 900;
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--g3), var(--g1), var(--g2));
+  background-size: 200%;
+  border: none; cursor: none;
+  font-size: 26px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 30px rgba(201,168,76,0.5);
+  transition: all 0.3s;
+  animation: float-btn 3s ease-in-out infinite;
+}
+#float-cart:hover { transform: scale(1.12); box-shadow: 0 12px 40px rgba(201,168,76,0.6); }
+@keyframes float-btn { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+#float-cart:hover { animation: none; transform: scale(1.12); }
+.float-badge {
+  position: absolute; top: -4px; right: -4px;
+  background: #EF4444; color: white;
+  width: 22px; height: 22px; border-radius: 50%;
+  font-size: 11px; font-weight: 700;
+  display: none; align-items: center; justify-content: center;
+  border: 2px solid var(--dark);
+}
+
+/* TOAST */
+#toast {
+  position: fixed; bottom: 110px; left: 50%; transform: translateX(-50%);
+  background: rgba(15,13,8,0.95);
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--cream); padding: 14px 28px; border-radius: 50px;
+  font-size: 14px; z-index: 9999;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s;
+  transform: translateX(-50%) translateY(10px);
+  white-space: nowrap;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* LOADING SCREEN */
+#loading {
+  position: fixed; inset: 0; z-index: 99999;
+  background: var(--black);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 24px;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loading.gone { opacity: 0; visibility: hidden; }
+.load-logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 28px; color: var(--g1);
+  letter-spacing: 4px;
+  animation: load-pulse 1.5s ease-in-out infinite;
+}
+@keyframes load-pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+.load-bar { width: 200px; height: 2px; background: rgba(255,255,255,0.05); border-radius: 2px; overflow: hidden; }
+.load-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--g3), var(--g2));
+  border-radius: 2px;
+  animation: load-bar 2s ease forwards;
+}
+@keyframes load-bar { to { width: 100%; } }
+
+/* DIVIDER ORNAMENT */
+.ornament {
+  display: flex; align-items: center; gap: 20px; margin: 16px 0 32px;
+}
+.ornament::before, .ornament::after {
+  content: ''; flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+}
+.ornament span { color: var(--g1); font-size: 14px; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  #cursor, #cursor-ring { display: none; }
+  .nav-links, .nav-cta .btn-wa { display: none; }
+  .hamburger { display: block; }
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; text-align: center; }
+  .hero-visual { display: none; }
+  .hero-stats { justify-content: center; }
+  .hero-actions { justify-content: center; }
+  .about-grid { grid-template-columns: 1fr; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .timings-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .thali-cards { flex-direction: column; align-items: center; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  .section { padding: 60px 20px; }
+  .nav-inner { padding: 16px 20px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .track-section { padding: 60px 20px; }
+  .thali-section { padding: 60px 20px; }
+}
+@media (max-width: 480px) {
+  .hero-h1 { font-size: 40px; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- LOADING SCREEN -->
+<div id="loading">
+  <div class="load-logo">LUCKY FOODS</div>
+  <div class="load-bar"><div class="load-fill"></div></div>
+  <p style="font-family:'Tenor Sans',sans-serif;font-size:11px;letter-spacing:3px;color:var(--muted)">FINE DINE FAMILY RESTAURANT</p>
+</div>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">
+  <span class="promo-text">🎉 FREE HOME DELIVERY on orders above ₹300 &nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp; 🍽️ Dine-in & Takeaway Available &nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp; 📞 Call: +91 80067 36696 &nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp; ⭐ Rated 4.5/5 on JustDial &nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp; 🥘 Thali from ₹70 only! &nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp; 💬 Order on WhatsApp &nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp; 🚴 30–45 Min Fast Delivery &nbsp;&nbsp;&nbsp;✦&nbsp;&nbsp;&nbsp;</span>
+</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="logo-emblem">🍽️</div>
+      <div class="logo-text">
+        <div class="name">LUCKY FOODS</div>
+        <div class="tagline">FINE DINE FAMILY RESTAURANT · JAHANGIRABAD</div>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#thali">Thali</a></li>
+      <li><a href="#timings">Hours</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="https://wa.me/918006736696?text=Hello!%20I%20would%20like%20to%20order%20from%20Lucky%20Foods." target="_blank" class="btn-wa">
+        <span>💬</span> <span>WhatsApp</span>
+      </a>
+      <button class="btn-cart" onclick="openCart()">
+        🛒
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="hamburger" onclick="toggleMobileNav()">☰</button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#about" onclick="toggleMobileNav()">About</a>
+    <a href="#menu" onclick="toggleMobileNav()">Menu & Order</a>
+    <a href="#thali" onclick="toggleMobileNav()">Thali Specials</a>
+    <a href="#timings" onclick="toggleMobileNav()">Hours</a>
+    <a href="#faq" onclick="toggleMobileNav()">FAQ</a>
+    <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+    <a href="https://wa.me/918006736696" target="_blank" style="color:#25D366;margin-top:8px">💬 Order on WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rings">
+    <div class="ring"></div><div class="ring"></div>
+    <div class="ring"></div><div class="ring"></div>
+  </div>
+  <!-- Particles generated by JS -->
+  <div class="hero-inner">
+    <div>
+      <div class="hero-overline">⭐ Rated 4.5/5 · Jahangirabad's Finest Since Years</div>
+      <h1 class="hero-h1">
+        Where Every<br>
+        <span class="italic">Flavour</span><br>
+        Tells a Story
+      </h1>
+      <p class="hero-sub">
+        Experience the finest Indian & Chinese cuisine at Lucky Foods — a family restaurant crafted with love, quality, and authentic flavors in the heart of Jahangirabad, Bulandshahr.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary"><span>✦</span><span>Explore Menu</span></a>
+        <button class="btn-outline" onclick="openCart()">🛒 Order Online</button>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">4.5★</div>
+          <div class="stat-label">JustDial Rating</div>
+        </div>
+        <div style="width:1px;background:var(--border)"></div>
+        <div>
+          <div class="stat-num">38+</div>
+          <div class="stat-label">Happy Reviews</div>
+        </div>
+        <div style="width:1px;background:var(--border)"></div>
+        <div>
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Menu Items</div>
+        </div>
+        <div style="width:1px;background:var(--border)"></div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Pure Veg</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-plate-wrap">
+        <div class="plate-outer"></div>
+        <div class="plate-mid"></div>
+        <div class="plate-inner">
+          <div class="plate-emoji">🍽️</div>
+          <div class="plate-brand">LUCKY<br>FOODS</div>
+        </div>
+        <div class="orbit-badge">
+          <div class="badge-icon">🚴</div>
+          <div><div class="badge-title">Free Delivery</div><div class="badge-sub">Above ₹300</div></div>
+        </div>
+        <div class="orbit-badge">
+          <div class="badge-icon">⏰</div>
+          <div><div class="badge-title">Open Daily</div><div class="badge-sub">11:30 AM – 10:30 PM</div></div>
+        </div>
+        <div class="orbit-badge">
+          <div class="badge-icon">💬</div>
+          <div><div class="badge-title">WhatsApp Order</div><div class="badge-sub">Instant Confirm</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<section class="features-section">
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feat-icon-wrap">🥘</div>
+      <div class="feat-title">Authentic Flavors</div>
+      <div class="feat-desc">Traditional recipes crafted with the finest fresh ingredients and age-old spices.</div>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:0.1s">
+      <div class="feat-icon-wrap">🚴</div>
+      <div class="feat-title">Fast Delivery</div>
+      <div class="feat-desc">Hot, fresh food delivered to your doorstep in just 30–45 minutes.</div>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:0.2s">
+      <div class="feat-icon-wrap">👨‍👩‍👧‍👦</div>
+      <div class="feat-title">Family Friendly</div>
+      <div class="feat-desc">Cozy ambiance perfect for family gatherings, celebrations, and special occasions.</div>
+    </div>
+    <div class="feature-card reveal" style="transition-delay:0.3s">
+      <div class="feat-icon-wrap">💚</div>
+      <div class="feat-title">100% Pure Veg</div>
+      <div class="feat-desc">Our entire menu is 100% vegetarian — North Indian, Chinese & more.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section about-section">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual reveal-left">
+        <div class="about-mosaic">
+          <div class="mosaic-cell" style="background:linear-gradient(135deg,#1A1200,#0D0800)">🍛</div>
+          <div class="mosaic-cell" style="background:linear-gradient(135deg,#001208,#000A04)">🥗</div>
+          <div class="mosaic-cell" style="background:linear-gradient(135deg,#0D0800,#1A1200)">🍜</div>
+          <div class="mosaic-cell" style="background:linear-gradient(135deg,#00080D,#00040A)">🫓</div>
+          <div class="mosaic-cell" style="background:linear-gradient(135deg,#120008,#0A0004)">🧆</div>
+          <div class="mosaic-cell" style="background:linear-gradient(135deg,#080008,#050005)">☕</div>
+        </div>
+        <div class="about-tag">
+          <span class="tag-num">100+</span>
+          <span class="tag-text">Menu Items</span>
+        </div>
+      </div>
+      <div class="about-body reveal-right">
+        <div class="sec-label"><span>Our Story</span></div>
+        <h2 class="sec-title">A Culinary Haven in <span class="gold">Jahangirabad</span></h2>
+        <div class="ornament"><span>✦</span></div>
+        <p>Nestled near Ahar Road in Jahangirabad, Lucky Foods is a cherished culinary haven where tradition meets innovation. Known for its commitment to quality ingredients, delightful flavors, and exceptional service, we invite you to savor a dining experience like no other.</p>
+        <p>Our restaurant's interior is elegantly designed to provide a cozy yet refined ambiance, with warm lighting and tasteful decor that make every meal feel special. Whether you're here for a quick bite or a leisurely family gathering, Lucky Foods ensures a memorable dining experience.</p>
+        <p style="font-style:italic;color:var(--g2);font-family:'Playfair Display',serif;font-size:17px;">"Inspired By Taste, Driven By Quality"</p>
+        <div class="about-chips">
+          <div class="chip">📍 Near Indan Gas Godam</div>
+          <div class="chip">🏙️ Ahar Road, Jahangirabad</div>
+          <div class="chip">⭐ 4.5 JustDial</div>
+          <div class="chip">🥗 38+ Reviews</div>
+          <div class="chip">🕐 Open Daily</div>
+        </div>
+        <a href="#menu" class="btn-primary" style="display:inline-flex;text-decoration:none">
+          <span>✦</span><span>Browse Our Menu</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU + ORDER -->
+<section id="menu" class="section menu-section">
+  <div class="section-inner">
+    <div class="text-center reveal" style="max-width:600px;margin:0 auto 48px">
+      <div class="sec-label" style="justify-content:center"><span>Explore & Order</span></div>
+      <h2 class="sec-title">Our <span class="gold">Curated</span> Menu</h2>
+      <p style="color:var(--muted);margin-top:16px;font-size:15px;line-height:1.7">Tap the + to add items to your cart. Your order will be confirmed via WhatsApp for instant coordination.</p>
+    </div>
+    <div class="menu-tabs reveal" id="menuTabs">
+      <button class="tab active" onclick="filterMenu('starters',this)">🍢 Starters</button>
+      <button class="tab" onclick="filterMenu('chinese',this)">🍜 Chinese</button>
+      <button class="tab" onclick="filterMenu('rice',this)">🍚 Rice & Raita</button>
+      <button class="tab" onclick="filterMenu('main',this)">🍛 Main Course</button>
+      <button class="tab" onclick="filterMenu('specials',this)">⭐ Specials</button>
+      <button class="tab" onclick="filterMenu('breads',this)">🫓 Breads</button>
+      <button class="tab" onclick="filterMenu('parathas',this)">🥞 Parathas</button>
+      <button class="tab" onclick="filterMenu('beverages',this)">☕ Beverages</button>
+      <button class="tab" onclick="filterMenu('shakes',this)">🥤 Shakes</button>
+      <button class="tab" onclick="filterMenu('platters',this)">🍽️ Platters</button>
+      <button class="tab" onclick="filterMenu('sandwiches',this)">🥪 Snacks</button>
+      <button class="tab" onclick="filterMenu('sweets',this)">🍮 Sweets</button>
+    </div>
+    <div class="menu-grid reveal" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- THALI SPECIAL -->
+<section id="thali" class="thali-section">
+  <div style="max-width:900px;margin:0 auto;text-align:center;position:relative;z-index:2">
+    <div class="sec-label" style="justify-content:center"><span>Today's Special</span></div>
+    <h2 class="sec-title">Thali <span class="gold">Combos</span></h2>
+    <p style="color:var(--muted);margin-top:12px;font-size:15px">Wholesome family-style meals — complete, satisfying, and incredible value.</p>
+    <div class="thali-cards reveal">
+      <div class="thali-card" onclick="addToCartDirect('Sada Thali',70)">
+        <div class="thali-emoji">🥗</div>
+        <div class="thali-name">Sada Thali</div>
+        <div class="thali-price">₹70</div>
+        <div class="thali-desc">Simple, wholesome & fulfilling. Perfect for everyday dining.</div>
+        <div class="btn-primary" style="display:inline-flex;margin-top:20px;cursor:none;font-size:12px">Add to Cart</div>
+      </div>
+      <div class="thali-card featured" onclick="addToCartDirect('Standard Thali',179)">
+        <div style="position:absolute;top:16px;right:16px;background:var(--g1);color:var(--black);font-size:10px;padding:4px 12px;border-radius:20px;font-weight:700;letter-spacing:1px">POPULAR</div>
+        <div class="thali-emoji">🍛</div>
+        <div class="thali-name">Standard Thali</div>
+        <div class="thali-price">₹179</div>
+        <div class="thali-desc">Balanced, flavourful spread with multiple curries, dal, rice & bread.</div>
+        <div class="btn-primary" style="display:inline-flex;margin-top:20px;cursor:none;font-size:12px">Add to Cart</div>
+      </div>
+      <div class="thali-card" onclick="addToCartDirect('Deluxe Thali',260)">
+        <div class="thali-emoji">👑</div>
+        <div class="thali-name">Deluxe Thali</div>
+        <div class="thali-price">₹260</div>
+        <div class="thali-desc">The ultimate feast — premium curries, dessert, special paneer dish & more.</div>
+        <div class="btn-primary" style="display:inline-flex;margin-top:20px;cursor:none;font-size:12px">Add to Cart</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DELIVERY TRACKING -->
+<section class="track-section">
+  <div class="track-inner">
+    <div class="text-center reveal" style="margin-bottom:40px">
+      <div class="sec-label" style="justify-content:center"><span>Live Delivery Tracking</span></div>
+      <h2 class="sec-title">Track Your <span class="gold">Order Live</span></h2>
+      <p style="color:var(--muted);margin-top:12px;font-size:15px;max-width:500px;margin-left:auto;margin-right:auto">After placing your WhatsApp order, track your delivery in real-time on the map below.</p>
+    </div>
+    <div class="reveal" id="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3495.6!2d78.2!3d28.42!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDI1JzEyLjAiTiA3OMKwMTInMDAuMCJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        style="filter:invert(90%) hue-rotate(180deg) saturate(0.8)">
+      </iframe>
+      <div class="map-overlay-badge">
+        <div class="map-pulse"></div>
+        <div>
+          <div style="font-size:12px;font-weight:600;color:var(--cream)">Lucky Foods</div>
+          <div style="font-size:10px;color:var(--muted)">Ahar Road, Jahangirabad</div>
+        </div>
+      </div>
+      <div style="position:absolute;bottom:16px;right:16px;background:rgba(8,8,8,0.85);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:12px;padding:12px 16px;">
+        <div style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Delivery Radius</div>
+        <div style="font-size:14px;color:var(--g2);font-weight:600;margin-top:4px;">5 km around Jahangirabad</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:16px;margin-top:20px;flex-wrap:wrap">
+      <a href="https://maps.google.com?q=Lucky+Foods+Jahangirabad+Ahar+Road+Bulandshahr" target="_blank" class="btn-primary" style="display:inline-flex;text-decoration:none;flex:1;justify-content:center">
+        <span>📍</span><span>Get Directions</span>
+      </a>
+      <a href="tel:+918006736696" class="btn-outline" style="display:inline-flex;flex:1;justify-content:center;text-decoration:none">
+        📞 Call to Track Order
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section reviews-section">
+  <div class="section-inner" style="margin-bottom:40px">
+    <div class="text-center reveal">
+      <div class="sec-label" style="justify-content:center"><span>Customer Love</span></div>
+      <h2 class="sec-title">What Our <span class="gold">Guests</span> Say</h2>
+    </div>
+  </div>
+  <div class="reviews-track-outer">
+    <div class="reviews-track" id="reviewsTrack"></div>
+  </div>
+</section>
+
+<!-- TIMINGS -->
+<section id="timings" class="section timings-section">
+  <div class="section-inner">
+    <div class="text-center reveal" style="margin-bottom:48px">
+      <div class="sec-label" style="justify-content:center"><span>Visit Us</span></div>
+      <h2 class="sec-title">Operating <span class="gold">Hours</span></h2>
+    </div>
+    <div class="timings-grid">
+      <div class="reveal-left">
+        <div class="timing-card">
+          <div class="open-status">
+            <div class="status-dot"></div>
+            <div>
+              <div style="font-weight:600;color:#4ade80;font-size:15px">We're Currently Open</div>
+              <div style="font-size:12px;color:var(--muted)">Open until 10:30 PM today</div>
+            </div>
+          </div>
+          <div id="timingsList">
+            <div class="timing-row"><span class="timing-day">Monday</span><span class="timing-time">11:30 AM – 10:30 PM</span></div>
+            <div class="timing-row"><span class="timing-day">Tuesday</span><span class="timing-time">11:30 AM – 10:30 PM</span></div>
+            <div class="timing-row today"><span class="timing-day">Wednesday ✦</span><span class="timing-time">11:30 AM – 10:30 PM</span></div>
+            <div class="timing-row"><span class="timing-day">Thursday</span><span class="timing-time">11:30 AM – 10:30 PM</span></div>
+            <div class="timing-row"><span class="timing-day">Friday</span><span class="timing-time">11:30 AM – 10:30 PM</span></div>
+            <div class="timing-row"><span class="timing-day">Saturday</span><span class="timing-time">11:30 AM – 10:30 PM</span></div>
+            <div class="timing-row"><span class="timing-day">Sunday</span><span class="timing-time">11:30 AM – 10:30 PM</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right" style="display:flex;flex-direction:column;gap:16px">
+        <div style="background:var(--dark2);border:1px solid var(--border);border-radius:20px;padding:28px">
+          <div style="font-size:32px;margin-bottom:12px">📞</div>
+          <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--cream);margin-bottom:12px">Reservations & Inquiries</div>
+          <p style="color:var(--muted);font-size:14px;line-height:1.8">Call us to book a table or pre-order for events. We accommodate large groups with advance booking.</p>
+          <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px">
+            <a href="tel:+918006736696" style="color:var(--g2);text-decoration:none;font-size:15px;font-weight:600">📞 +91 80067 36696</a>
+            <a href="tel:+918755130699" style="color:var(--g2);text-decoration:none;font-size:15px;font-weight:600">📱 +91 87551 30699</a>
+            <a href="tel:+919557544936" style="color:var(--g2);text-decoration:none;font-size:15px;font-weight:600">📱 +91 95575 44936</a>
+          </div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(37,211,102,0.08),rgba(37,211,102,0.02));border:1px solid rgba(37,211,102,0.2);border-radius:20px;padding:28px">
+          <div style="font-size:32px;margin-bottom:12px">💬</div>
+          <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--cream);margin-bottom:8px">Order via WhatsApp</div>
+          <p style="color:var(--muted);font-size:14px;line-height:1.7;margin-bottom:20px">Fastest way to order! Send us your cart, get instant confirmation & live updates.</p>
+          <a href="https://wa.me/918006736696" target="_blank" class="btn-wa" style="display:inline-flex;text-decoration:none">
+            <span>💬</span><span>Open WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section faq-section">
+  <div class="section-inner" style="max-width:800px">
+    <div class="text-center reveal" style="margin-bottom:48px">
+      <div class="sec-label" style="justify-content:center"><span>Common Questions</span></div>
+      <h2 class="sec-title">Frequently <span class="gold">Asked</span></h2>
+    </div>
+    <div id="faqList" class="reveal"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact-section">
+  <div class="section-inner">
+    <div class="text-center reveal" style="margin-bottom:48px">
+      <div class="sec-label" style="justify-content:center"><span>Reach Us</span></div>
+      <h2 class="sec-title">Get In <span class="gold">Touch</span></h2>
+    </div>
+    <div class="contact-grid reveal">
+      <a href="tel:+918006736696" class="contact-card">
+        <div class="contact-icon-wrap">📞</div>
+        <div class="contact-card-title">Call Us Directly</div>
+        <p>+91 80067 36696<br>+91 87551 30699<br>+91 95575 44936</p>
+        <div class="contact-badge">Tap to Call</div>
+      </a>
+      <a href="https://wa.me/918006736696?text=Hello!%20I%20would%20like%20to%20place%20an%20order." target="_blank" class="contact-card" style="border-color:rgba(37,211,102,0.2)">
+        <div class="contact-icon-wrap" style="background:rgba(37,211,102,0.08);border-color:rgba(37,211,102,0.2)">💬</div>
+        <div class="contact-card-title">WhatsApp Order</div>
+        <p>+91 80067 36696<br><br>Tap to start chatting.<br>Fastest order method!</p>
+        <div class="contact-badge" style="background:rgba(37,211,102,0.08);border-color:rgba(37,211,102,0.2);color:#4ade80">Open WhatsApp</div>
+      </a>
+      <a href="https://maps.google.com?q=Lucky+Foods+Jahangirabad+Bulandshahr+UP" target="_blank" class="contact-card">
+        <div class="contact-icon-wrap">📍</div>
+        <div class="contact-card-title">Find Us Here</div>
+        <p>Near Indan Gas Godam,<br>Ahar Road, Jahangirabad,<br>Bulandshahr, U.P.</p>
+        <div class="contact-badge">Get Directions</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div style="text-align:center;margin-bottom:60px">
+      <div style="font-family:'Cinzel Decorative',serif;font-size:36px;margin-bottom:8px" class="gold">LUCKY FOODS</div>
+      <div class="ornament"><span>✦</span></div>
+      <p style="color:var(--muted);font-size:14px;letter-spacing:2px;text-transform:uppercase">Fine Dine Family Restaurant · Inspired By Taste, Driven By Quality</p>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="f-logo">LUCKY FOODS</div>
+        <p>A cherished culinary haven in Jahangirabad where tradition meets innovation. Serving authentic Indian and Chinese cuisine with love, quality, and exceptional service.</p>
+        <div class="footer-stars">⭐⭐⭐⭐½</div>
+        <div class="footer-stars-label">4.5 / 5 on JustDial · 38+ Reviews</div>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#thali">Thali Combos</a></li>
+          <li><a href="#timings">Operating Hours</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Cuisine</div>
+        <ul class="footer-links">
+          <li><a href="#menu">North Indian</a></li>
+          <li><a href="#menu">Chinese</a></li>
+          <li><a href="#menu">Tandoori Starters</a></li>
+          <li><a href="#menu">Breads & Parathas</a></li>
+          <li><a href="#menu">Shakes & Beverages</a></li>
+          <li><a href="#menu">Sweets & Desserts</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact Info</div>
+        <div class="footer-info-item"><span class="fi-icon">📞</span><a href="tel:+918006736696" style="color:var(--muted);text-decoration:none">+91 80067 36696</a></div>
+        <div class="footer-info-item"><span class="fi-icon">📱</span><a href="tel:+918755130699" style="color:var(--muted);text-decoration:none">+91 87551 30699</a></div>
+        <div class="footer-info-item"><span class="fi-icon">💬</span><a href="https://wa.me/918006736696" style="color:#4ade80;text-decoration:none">WhatsApp Order</a></div>
+        <div class="footer-info-item"><span class="fi-icon">📍</span><span>Ahar Road, Jahangirabad, Bulandshahr</span></div>
+        <div class="footer-info-item"><span class="fi-icon">🕐</span><span>11:30 AM – 10:30 PM Daily</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Lucky Foods. All rights reserved.</p>
+      <p>Made with ❤️ in Jahangirabad, Bulandshahr, U.P.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CART -->
+<button id="float-cart" onclick="openCart()">
+  🛒
+  <span class="float-badge" id="floatBadge">0</span>
+</button>
+
+<!-- CART OVERLAY + PANEL -->
+<div id="cart-overlay" onclick="closeCart()"></div>
+<div id="cart-panel">
+  <div class="cart-head">
+    <div>
+      <div class="cart-title">Your Order</div>
+      <div class="cart-subtitle" id="cartSubtitle">Add items to get started</div>
+    </div>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <div class="empty-icon">🛒</div>
+      <p>Your cart is empty.<br>Browse our menu and add delicious items!</p>
+      <button onclick="closeCart();document.getElementById('menu').scrollIntoView({behavior:'smooth'})" class="btn-primary" style="margin-top:20px;display:inline-flex">Browse Menu</button>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot">
+    <div class="price-row"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+    <div class="price-row"><span>Delivery</span><span id="cartDelivery" style="color:var(--g2)">FREE above ₹300</span></div>
+    <div class="price-row total"><span>Total</span><span id="cartTotal">₹0</span></div>
+    <div class="delivery-note" id="deliveryNote">Add items worth <strong>₹300</strong> for free delivery</div>
+    <button class="wa-order-btn" onclick="placeOrderWA()">
+      <span style="font-size:20px">💬</span>
+      <span>Order on WhatsApp</span>
+    </button>
+    <div class="wa-note">Your cart will be sent as a WhatsApp message for instant confirmation</div>
+  </div>
+</div>
+
+<!-- ORDER TRACKING MODAL -->
+<div id="track-modal">
+  <div class="track-modal-box">
+    <div class="tm-head">
+      <div>
+        <div class="tm-title">Order Confirmed! 🎉</div>
+        <div class="tm-subtitle" id="orderIdDisplay">Order #LF0000</div>
+      </div>
+      <button class="cart-close" onclick="closeTracking()">✕</button>
+    </div>
+    <div class="tm-body">
+      <div class="bike-track">
+        <div class="road-line"><div class="road-fill" id="roadFill"></div></div>
+        <div class="bike-moji" id="bikeMoji">🚴</div>
+        <div class="dest-moji">🏠</div>
+      </div>
+      <div class="eta-badge">
+        <div class="eta-label">Estimated Delivery Time</div>
+        <div class="eta-time" id="etaTime">30–40 minutes</div>
+      </div>
+      <div class="track-steps">
+        <div class="t-step done" id="ts1">
+          <div class="t-dot">✓</div>
+          <div class="t-info">
+            <div class="t-title">Order Confirmed</div>
+            <div class="t-desc">We've received your WhatsApp order</div>
+          </div>
+          <div class="t-time" id="tt1"></div>
+        </div>
+        <div class="t-step active" id="ts2">
+          <div class="t-dot">👨‍🍳</div>
+          <div class="t-info">
+            <div class="t-title">Being Prepared</div>
+            <div class="t-desc">Our chefs are cooking fresh for you</div>
+          </div>
+          <div class="t-time" id="tt2"></div>
+        </div>
+        <div class="t-step" id="ts3">
+          <div class="t-dot">🚴</div>
+          <div class="t-info">
+            <div class="t-title">Out for Delivery</div>
+            <div class="t-desc">Rider is on the way to you</div>
+          </div>
+          <div class="t-time" id="tt3"></div>
+        </div>
+        <div class="t-step" id="ts4">
+          <div class="t-dot">🏠</div>
+          <div class="t-info">
+            <div class="t-title">Delivered</div>
+            <div class="t-desc">Enjoy your Lucky Foods meal!</div>
+          </div>
+          <div class="t-time" id="tt4"></div>
+        </div>
+      </div>
+      <a href="tel:+918006736696" class="wa-call-btn">
+        📞 Call Restaurant: +91 80067 36696
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+// ---- DATA ----
+const menuData = {
+  starters:   { label:'Starters', emoji:'🍢', items:[
+    {name:'Malai Chaap',price:129,price2:219,emoji:'🍢'},{name:'Afghani Chaap',price:139,price2:229,emoji:'🍢'},
+    {name:'Kurkuri Chaap',price:139,price2:229,emoji:'🍢'},{name:'Achari Chaap',price:129,price2:219,emoji:'🍢'},
+    {name:'Masala Chaap',price:129,price2:219,emoji:'🍢'},{name:'Garlic Chaap',price:149,price2:239,emoji:'🍢'},
+    {name:'Veg Seek Kabab',price:199,emoji:'🍡'},{name:'Hara Bhara Kabab',price:199,emoji:'🍡'},
+    {name:'Paneer Tikka',price:189,emoji:'🧆'},{name:'Malai Tikka (Paneer)',price:199,emoji:'🧆'},
+    {name:'Afghani Paneer Tikka',price:199,emoji:'🧆'},{name:'Malai Paneer Seek Kabab',price:199,emoji:'🍡'},
+    {name:'Mushroom Tikka',price:189,emoji:'🍄'},{name:'Dahi ke Shole',price:169,emoji:'🫙'},
+  ]},
+  chinese:    { label:'Chinese', emoji:'🍜', items:[
+    {name:'Tomato Soup',price:79,emoji:'🍅'},{name:'Manchow Soup',price:89,emoji:'🍜'},
+    {name:'Sweet Corn Soup',price:89,emoji:'🌽'},{name:'Hot & Sour Soup',price:89,emoji:'🍜'},
+    {name:'Chilli Potato',price:89,emoji:'🥔'},{name:'Veg Manchurian Dry/Gravy',price:149,emoji:'🥢'},
+    {name:'Chilli Paneer Dry/Gravy',price:149,emoji:'🥢'},{name:'Chilli Mushroom Dry/Gravy',price:169,emoji:'🍄'},
+    {name:'Veg Spring Roll',price:99,emoji:'🌯'},{name:'Chowmein',price:99,emoji:'🍜'},
+    {name:'Hakka Noodles',price:99,emoji:'🍜'},{name:'Schezwan Noodles',price:109,emoji:'🍜'},
+    {name:'Sigapori Noodles',price:99,emoji:'🍜'},{name:'Veg Fried Rice',price:99,emoji:'🍚'},
+    {name:'Schezwan Fried Rice',price:99,emoji:'🍚'},{name:'Sigapori Fried Rice',price:99,emoji:'🍚'},
+  ]},
+  rice:       { label:'Rice & Raita', emoji:'🍚', items:[
+    {name:'Steem Rice',price:79,emoji:'🍚'},{name:'Jeera Rice',price:99,emoji:'🍚'},
+    {name:'Veg Pulao',price:119,emoji:'🍚'},{name:'Kashmiri Pulao',price:139,emoji:'🍚'},
+    {name:'Spl Subz Biryani',price:169,emoji:'🍛'},{name:'Plain Dahi',price:49,emoji:'🫙'},
+    {name:'Bundi Raita',price:69,emoji:'🫙'},{name:'Mix Raita',price:99,emoji:'🫙'},
+    {name:'Pineapple Raita',price:99,emoji:'🫙'},
+  ]},
+  main:       { label:'Main Course', emoji:'🍛', items:[
+    {name:'Dal Fry',price:109,emoji:'🫕'},{name:'Dal Tadka',price:119,emoji:'🫕'},
+    {name:'Dal Makhani',price:159,emoji:'🫕'},{name:'Zeera Aloo',price:109,emoji:'🥔'},
+    {name:'Kashmiri Dam Aloo',price:189,emoji:'🥔'},{name:'Veg Kofta',price:189,emoji:'🧆'},
+    {name:'Malai Kofta',price:189,emoji:'🧆'},{name:'Mattar Paneer',price:189,emoji:'🧀'},
+    {name:'Paneer Labaddar',price:189,emoji:'🧀'},{name:'Paneer Tikka Masala',price:249,emoji:'🧀'},
+    {name:'Palak Paneer',price:169,emoji:'🥬'},{name:'Mix Veg',price:169,emoji:'🥘'},
+    {name:'Matar Mushroom',price:189,emoji:'🍄'},{name:'Paneer Hyderabadi',price:199,emoji:'🧀'},
+    {name:'Lahori Paneer',price:249,emoji:'🧀'},{name:'Shahi Paneer',price:169,price2:249,emoji:'👑'},
+    {name:'Kadhai Paneer',price:169,price2:249,emoji:'🧀'},{name:'Paneer Butter Masala',price:169,price2:249,emoji:'🧀'},
+    {name:'Methi Chaman',price:199,emoji:'🌿'},{name:'Bharva Shimla Mirch',price:189,emoji:'🫑'},
+    {name:'Masala Chaap Gravy',price:249,emoji:'🍢'},{name:'Tawa Chaap',price:249,emoji:'🍢'},
+    {name:'Kadhai Chaap',price:239,emoji:'🍢'},{name:'Paneer Taka Tak',price:249,emoji:'🧀'},
+    {name:'Dam Aloo Punjabi',price:179,emoji:'🥔'},{name:'Dam Aloo Banarasi',price:179,emoji:'🥔'},
+    {name:'Paneer Do-Pyaja',price:169,price2:249,emoji:'🧀'},{name:'Chaap Keema',price:249,emoji:'🍢'},
+  ]},
+  specials:   { label:'Lucky Specials', emoji:'⭐', items:[
+    {name:'Panner Pasanda',price:279,emoji:'🌟'},{name:'Panner Khurchan',price:249,emoji:'🌟'},
+    {name:'Veg Kadhai',price:249,emoji:'🌟'},{name:'Veg Kohlapuri',price:249,emoji:'🌟'},
+    {name:'Panner Bhuji',price:275,emoji:'🌟'},{name:'Methi Matar Malai',price:279,emoji:'🌟'},
+    {name:'Sham Shivera',price:279,emoji:'🌟'},{name:'Veg Patiala',price:249,emoji:'🌟'},
+  ]},
+  breads:     { label:'Breads', emoji:'🫓', items:[
+    {name:'Tandoori Roti Plain',price:15,emoji:'🫓'},{name:'Tandoori Roti Butter',price:18,emoji:'🫓'},
+    {name:'Plain Naan',price:35,emoji:'🫓'},{name:'Butter Naan',price:40,emoji:'🫓'},
+    {name:'Garlic Naan',price:55,emoji:'🫓'},{name:'Stuff Naan',price:55,emoji:'🫓'},
+    {name:'Lachha Paratha',price:35,emoji:'🥞'},{name:'Lachha Pudina Paratha',price:39,emoji:'🥞'},
+    {name:'Lachha Ajwain Paratha',price:39,emoji:'🥞'},{name:'Missi Roti',price:39,emoji:'🫓'},
+    {name:'Missi Pyaja Roti',price:49,emoji:'🫓'},
+  ]},
+  parathas:   { label:'Parathas', emoji:'🥞', items:[
+    {name:'Aloo Paratha',price:59,emoji:'🥞'},{name:'Pyaj Paratha',price:65,emoji:'🥞'},
+    {name:'Paneer Paratha',price:89,emoji:'🥞'},{name:'Mix Paratha',price:89,emoji:'🥞'},
+    {name:'Gobhi Paratha',price:65,emoji:'🥞'},
+  ]},
+  beverages:  { label:'Beverages', emoji:'☕', items:[
+    {name:'Kullad Chai',price:15,emoji:'☕'},{name:'Masala Chai',price:20,emoji:'☕'},
+    {name:'Spl Chai',price:25,emoji:'☕'},{name:'Hot Coffee',price:59,emoji:'☕'},
+  ]},
+  shakes:     { label:'Shakes & Mocktails', emoji:'🥤', items:[
+    {name:'Cold Coffee',price:99,emoji:'🥛'},{name:'Cold Coffee With Ice-Cream',price:129,emoji:'🍦'},
+    {name:'Vanilla Shake',price:109,emoji:'🥤'},{name:'Chocolate Shake',price:109,emoji:'🍫'},
+    {name:'Strawberry Shake',price:109,emoji:'🍓'},{name:'Kit Kat Shake',price:119,emoji:'🍫'},
+    {name:'Oreo Shake',price:109,emoji:'🍪'},{name:'Virgin Mojito',price:99,emoji:'🍹'},
+    {name:'Green Apple Mojito',price:99,emoji:'🍏'},{name:'Water Melon Mojito',price:99,emoji:'🍉'},
+    {name:'Blue Currant Mojito',price:99,emoji:'🫐'},{name:'Lemon Ice Tea',price:89,emoji:'🍋'},
+  ]},
+  platters:   { label:'Platters', emoji:'🍽️', items:[
+    {name:'Tandoori Platter',price:449,emoji:'🥩',desc:'Paneer Tikka-2, Malai Paneer Tikka-2, Malai Chap-4, Masala Chap-4, Veg Kabab-2, Dahi ke Shole-2'},
+    {name:'Chinese Platter',price:349,emoji:'🥢',desc:'Chilli Potato, Chilli Paneer, Manchurian Gravy, Spring Roll, Hakka Noodles, Fried Rice'},
+  ]},
+  sandwiches: { label:'Snacks & Burgers', emoji:'🥪', items:[
+    {name:'French Fries',price:49,emoji:'🍟'},{name:'Veg Sandwich Grilled',price:79,emoji:'🥪'},
+    {name:'Paneer Sandwich Grilled',price:99,emoji:'🥪'},{name:'Tandoori Paneer Sandwich',price:119,emoji:'🥪'},
+    {name:'Coleslaw Sandwich',price:59,emoji:'🥪'},{name:'Veg Burger',price:69,emoji:'🍔'},
+    {name:'Paneer Burger',price:89,emoji:'🍔'},
+  ]},
+  sweets:     { label:'Sweets & Ice Cream', emoji:'🍮', items:[
+    {name:'Gulab Jamun (2 Pcs)',price:59,emoji:'🟤'},{name:'Chocolate Ice Cream',price:59,emoji:'🍦'},
+    {name:'Strawberry Ice Cream',price:59,emoji:'🍓'},{name:'Vanilla Ice Cream',price:59,emoji:'🍦'},
+    {name:'Gulab Jamun With Ice Cream',price:119,emoji:'🍨'},
+  ]},
+};
+
+const faqs = [
+  {q:'What is the average cost of dining at Lucky Foods?',a:'You can enjoy a satisfying meal for ₹200–₹500 per person. Our Sada Thali starts at just ₹70, making it excellent value. A couple can comfortably dine for ₹300–₹600.'},
+  {q:'Do you offer home delivery services?',a:'Yes! We provide home delivery services with FREE delivery on orders above ₹300. Order via WhatsApp or call +91 80067 36696. Estimated delivery time is 30–45 minutes.'},
+  {q:'How do I place a WhatsApp order?',a:'Simply click "Order on WhatsApp" on our website — your cart items are automatically sent as a formatted message. Our team confirms your order instantly via WhatsApp!'},
+  {q:'How can I book a table at Lucky Foods?',a:'You can book a table by calling +91 80067 36696 or via WhatsApp. During weekends and festive times, early booking is recommended.'},
+  {q:'What are your operating hours?',a:'We are open every day from 11:30 AM to 10:30 PM, including Sundays and public holidays.'},
+  {q:'Do you offer vegetarian and vegan options?',a:'Our entire menu is 100% vegetarian. We have an extensive selection of pure veg North Indian, Chinese, and snack options.'},
+  {q:'Is the restaurant family-friendly?',a:'Absolutely! Lucky Foods is designed as a Fine Dine Family Restaurant. We welcome families with a comfortable seating arrangement and a wide menu catering to all ages.'},
+  {q:'Do you have Thali options?',a:'Yes! We offer Sada Thali (₹70), Standard Thali (₹179), and Deluxe Thali (₹260) — perfect wholesome family-style meals.'},
+];
+
+const reviews = [
+  {text:'Absolutely love the Malai Chaap here! The flavors are authentic and the service is always warm. Best restaurant in Jahangirabad without a doubt.',author:'Rajesh Kumar',stars:5,date:'2 weeks ago'},
+  {text:'The Paneer Tikka Masala is to die for. WhatsApp ordering is super convenient — order confirmed in seconds!',author:'Priya Sharma',stars:5,date:'1 month ago'},
+  {text:'Brought my whole family for Sunday lunch. The Deluxe Thali was incredible value. Will definitely come back!',author:'Amit Singh',stars:5,date:'3 weeks ago'},
+  {text:'Dal Makhani and Garlic Naan combo is unbeatable. The place has a great ambiance and very clean.',author:'Sunita Verma',stars:4,date:'1 week ago'},
+  {text:'Ordered via WhatsApp at night and delivery was right on time. The Chocolate Shake was amazing!',author:'Vikram Gupta',stars:5,date:'5 days ago'},
+  {text:'The Afghani Chaap is the best I\'ve had outside of Delhi. Highly recommend for any chaap lovers!',author:'Neha Agarwal',stars:5,date:'2 months ago'},
+  {text:'Outstanding Chinese food. The Schezwan Noodles and Chilli Paneer gravy are absolutely delicious.',author:'Rahul Dubey',stars:4,date:'3 weeks ago'},
+  {text:'Lucky Foods never disappoints. The quality is consistent every single time we visit.',author:'Meera Jain',stars:5,date:'1 month ago'},
+];
+
+// ---- CART STATE ----
+let cart = {};
+let curCat = 'starters';
+
+// ---- CURSOR ----
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.addEventListener('mouseover', e => {
+  if(e.target.tagName === 'A' || e.target.tagName === 'BUTTON' || e.target.closest('button') || e.target.closest('a')) {
+    cursor.classList.add('hovered'); ring.classList.add('hovered');
+  } else { cursor.classList.remove('hovered'); ring.classList.remove('hovered'); }
+});
+
+// ---- LOADING ----
+window.addEventListener('load', () => {
+  setTimeout(() => { document.getElementById('loading').classList.add('gone'); }, 2200);
+});
+
+// ---- PARTICLES ----
+function createParticles() {
+  const hero = document.getElementById('hero');
+  for(let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    const size = Math.random() * 4 + 2;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${Math.random()*12+8}s;
+      animation-delay:${Math.random()*10}s;
+      opacity:${Math.random()*0.5 + 0.1};
+    `;
+    hero.appendChild(p);
+  }
+}
+createParticles();
+
+// ---- MOBILE NAV ----
+function toggleMobileNav() {
+  const m = document.getElementById('mobileNav');
+  m.style.display = m.style.display === 'block' ? 'none' : 'block';
+}
+
+// ---- SCROLL ANIMATIONS ----
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el => obs.observe(el));
+
+// ---- NAVBAR SCROLL ----
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  // Highlight today
+  const day = new Date().getDay(); // 0=Sun
+  const rows = document.querySelectorAll('.timing-row');
+  rows.forEach(r => r.classList.remove('today'));
+  const dayMap = [6,0,1,2,3,4,5]; // Sun=6 in our list
+  if(rows[dayMap[day]]) rows[dayMap[day]].classList.add('today');
+});
+
+// ---- MENU RENDER ----
+function filterMenu(cat, btn) {
+  curCat = cat;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  renderMenu(cat);
+}
+
+function renderMenu(cat) {
+  const data = menuData[cat];
+  if(!data) return;
+  const grid = document.getElementById('menuGrid');
+  const half = Math.ceil(data.items.length / 2);
+  const col1 = data.items.slice(0, half);
+  const col2 = data.items.slice(half);
+
+  grid.innerHTML = `
+    <div class="menu-cat-header" style="grid-column:1/-1">
+      <span style="font-size:36px">${data.emoji}</span>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:22px;color:var(--cream)">${data.label}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">${data.items.length} items · 100% Vegetarian · Tap + to add</div>
+      </div>
+    </div>
+    <div class="menu-card">${col1.map(renderItem).join('')}</div>
+    <div class="menu-card">${col2.map(renderItem).join('')}</div>
+  `;
+}
+
+function renderItem(item) {
+  const k = item.name;
+  const qty = cart[k] ? cart[k].qty : 0;
+  const priceDisp = item.price2 ? `₹${item.price}/₹${item.price2}` : `₹${item.price}`;
+  const ctrl = qty > 0
+    ? `<div class="qty-ctrl">
+        <button class="qty-btn" onclick="changeQty('${esc(k)}',${item.price},-1)">−</button>
+        <span class="qty-num">${qty}</span>
+        <button class="qty-btn" onclick="changeQty('${esc(k)}',${item.price},1)" style="border-color:var(--g1);color:var(--g1)">+</button>
+       </div>`
+    : `<button class="add-btn" onclick="addItem('${esc(k)}',${item.price})">+</button>`;
+  return `
+    <div class="menu-item-row" id="mrow-${encK(k)}">
+      <div class="mi-left">
+        <span class="mi-emoji">${item.emoji}</span>
+        <div>
+          <div class="mi-name">${item.name}${item.desc ? `<br><span style='font-size:11px;color:var(--muted)'>${item.desc}</span>` : ''}</div>
+          <div class="veg-dot" style="margin-top:3px"></div>
+        </div>
+      </div>
+      <div class="mi-right">
+        <span class="mi-price">${priceDisp}</span>
+        ${ctrl}
+      </div>
+    </div>
+  `;
+}
+function encK(k) { return k.replace(/[^a-zA-Z0-9]/g,'_'); }
+function esc(k) { return k.replace(/\\/g,'\\\\').replace(/'/g,"\\'"); }
+
+// ---- CART FUNCTIONS ----
+function addItem(name, price) {
+  if(!cart[name]) cart[name] = {name, price, qty:0};
+  cart[name].qty++;
+  refreshCart(); toast(`${name.substring(0,22)} added! 🎉`); renderMenu(curCat);
+}
+function addToCartDirect(name, price) {
+  if(!cart[name]) cart[name] = {name, price, qty:0};
+  cart[name].qty++;
+  refreshCart(); toast(`${name} added to cart!`); openCart();
+}
+function changeQty(name, price, d) {
+  if(!cart[name]) cart[name] = {name, price, qty:0};
+  cart[name].qty += d;
+  if(cart[name].qty <= 0) delete cart[name];
+  refreshCart(); renderMenu(curCat);
+}
+
+function refreshCart() {
+  const items = Object.values(cart);
+  const total = items.reduce((s,i)=>s+i.price*i.qty, 0);
+  const count = items.reduce((s,i)=>s+i.qty, 0);
+
+  // Badges
+  const badge = document.getElementById('cartBadge');
+  const fbadge = document.getElementById('floatBadge');
+  if(count > 0) {
+    badge.style.display = 'flex'; badge.textContent = count;
+    fbadge.style.display = 'flex'; fbadge.textContent = count;
+  } else {
+    badge.style.display = 'none'; fbadge.style.display = 'none';
+  }
+
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  const sub  = document.getElementById('cartSubtitle');
+
+  if(count === 0) {
+    body.innerHTML = `<div class="cart-empty"><div class="empty-icon">🛒</div><p>Your cart is empty.<br>Browse our menu and add delicious items!</p><button onclick="closeCart();document.getElementById('menu').scrollIntoView({behavior:'smooth'})" class="btn-primary" style="margin-top:20px;display:inline-flex">Browse Menu</button></div>`;
+    foot.style.display = 'none';
+    sub.textContent = 'Add items to get started';
+    return;
+  }
+
+  sub.textContent = `${count} item${count>1?'s':''} · ₹${total}`;
+  foot.style.display = 'block';
+
+  body.innerHTML = `<div>${items.map(i=>`
+    <div class="cart-item">
+      <div class="ci-info">
+        <div class="ci-name">${i.name}</div>
+        <div class="ci-price">₹${i.price} each</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="changeQty('${esc(i.name)}',${i.price},-1)">−</button>
+        <span class="qty-num">${i.qty}</span>
+        <button class="qty-btn" onclick="changeQty('${esc(i.name)}',${i.price},1)" style="border-color:var(--g1);color:var(--g1)">+</button>
+      </div>
+      <div class="ci-total">₹${i.price*i.qty}</div>
+    </div>`).join('')}</div>`;
+
+  document.getElementById('cartSubtotal').textContent = `₹${total}`;
+  document.getElementById('cartTotal').textContent = `₹${total}`;
+
+  const dn = document.getElementById('deliveryNote');
+  const dv = document.getElementById('cartDelivery');
+  if(total >= 300) {
+    dv.textContent = 'FREE 🎉'; dv.style.color = '#4ade80';
+    dn.textContent = '🎉 You\'ve unlocked FREE delivery!';
+    dn.classList.add('free');
+  } else {
+    dv.textContent = 'FREE above ₹300'; dv.style.color = 'var(--g2)';
+    dn.innerHTML = `Add <strong>₹${300-total} more</strong> for FREE delivery!`;
+    dn.classList.remove('free');
+  }
+}
+
+function openCart() {
+  document.getElementById('cart-panel').classList.add('open');
+  document.getElementById('cart-overlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeCart() {
+  document.getElementById('cart-panel').classList.remove('open');
+  document.getElementById('cart-overlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+// ---- WHATSAPP ORDER ----
+function placeOrderWA() {
+  const items = Object.values(cart);
+  if(!items.length) { toast('Your cart is empty!'); return; }
+  const total = items.reduce((s,i)=>s+i.price*i.qty, 0);
+  const orderId = 'LF' + String(Math.floor(Math.random()*9000)+1000);
+
+  let msg = `🍽️ *LUCKY FOODS ORDER — #${orderId}*\n`;
+  msg += `📍 _Fine Dine Family Restaurant, Jahangirabad_\n\n`;
+  msg += `*🛒 ORDER ITEMS:*\n`;
+  msg += `━━━━━━━━━━━━━━━━━━\n`;
+  items.forEach((i,idx) => {
+    msg += `${idx+1}. ${i.name}\n   Qty: ${i.qty} × ₹${i.price} = *₹${i.price*i.qty}*\n`;
+  });
+  msg += `━━━━━━━━━━━━━━━━━━\n`;
+  msg += `💰 *SUBTOTAL: ₹${total}*\n`;
+  msg += `🚴 Delivery: ${total>=300 ? 'FREE 🎉' : 'FREE above ₹300'}\n`;
+  msg += `\n📦 Please confirm my order and share estimated delivery time. Thank you! 🙏`;
+
+  const waUrl = `https://wa.me/918006736696?text=${encodeURIComponent(msg)}`;
+  closeCart();
+  cart = {};
+  refreshCart();
+  window.open(waUrl, '_blank');
+  showTracking(orderId);
+}
+
+// ---- TRACKING ----
+function showTracking(orderId) {
+  document.getElementById('orderIdDisplay').textContent = 'Order #' + orderId;
+  document.getElementById('track-modal').classList.add('show');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('tt1').textContent = now();
+  startTracking();
+}
+function closeTracking() {
+  document.getElementById('track-modal').classList.remove('show');
+  document.body.style.overflow = '';
+  resetTracking();
+}
+function now() {
+  return new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+}
+function setStep(id, cls) {
+  document.getElementById(id).className = 'track-step ' + cls;
+}
+function moveBike(pct, road) {
+  document.getElementById('bikeMoji').style.left = pct + '%';
+  document.getElementById('roadFill').style.width = road + '%';
+}
+function resetTracking() {
+  ['ts1','ts2','ts3','ts4'].forEach((id,i)=>{
+    document.getElementById(id).className = 'track-step' + (i===0?' done':i===1?' active':'');
+  });
+  document.getElementById('bikeMoji').style.left = '2%';
+  document.getElementById('roadFill').style.width = '0%';
+  document.getElementById('bikeMoji').textContent = '🚴';
+  document.getElementById('etaTime').textContent = '30–40 minutes';
+  ['tt1','tt2','tt3','tt4'].forEach(id => document.getElementById(id).textContent='');
+}
+function startTracking() {
+  moveBike(2, 5);
+  setTimeout(() => {
+    setStep('ts1','done'); setStep('ts2','active');
+    document.getElementById('tt2').textContent = now();
+    moveBike(20, 30);
+    document.getElementById('etaTime').textContent = '30–40 minutes';
+  }, 2000);
+  setTimeout(() => {
+    setStep('ts2','done'); setStep('ts3','active');
+    document.getElementById('tt3').textContent = now();
+    moveBike(50, 60);
+    document.getElementById('etaTime').textContent = '20–25 minutes';
+  }, 8000);
+  setTimeout(() => {
+    moveBike(72, 80);
+    document.getElementById('etaTime').textContent = '10–15 minutes';
+  }, 16000);
+  setTimeout(() => {
+    setStep('ts3','done'); setStep('ts4','active');
+    moveBike(88, 94);
+    document.getElementById('etaTime').textContent = '5 minutes';
+  }, 22000);
+  setTimeout(() => {
+    setStep('ts4','done');
+    document.getElementById('bikeMoji').textContent = '🏠';
+    moveBike(96, 100);
+    document.getElementById('etaTime').textContent = '✅ Delivered!';
+    document.getElementById('tt4').textContent = now();
+  }, 30000);
+}
+
+// ---- FAQ ----
+function renderFAQ() {
+  document.getElementById('faqList').innerHTML = faqs.map((f,i) => `
+    <div class="faq-item">
+      <div class="faq-q" id="fq${i}" onclick="toggleFAQ(${i})">
+        <span style="padding-right:16px">${i+1}. ${f.q}</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a" id="fa${i}">${f.a}</div>
+    </div>`).join('');
+}
+function toggleFAQ(i) {
+  const a = document.getElementById(`fa${i}`);
+  const q = document.getElementById(`fq${i}`);
+  a.classList.toggle('open');
+  q.classList.toggle('open');
+}
+
+// ---- REVIEWS ----
+function renderReviews() {
+  const doubled = [...reviews,...reviews];
+  document.getElementById('reviewsTrack').innerHTML = doubled.map(r=>`
+    <div class="review-card">
+      <div class="review-stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div>
+      <div class="review-text">"${r.text}"</div>
+      <div>
+        <div class="review-author">${r.author}</div>
+        <div class="review-date">${r.date} · JustDial</div>
+      </div>
+    </div>`).join('');
+}
+
+// ---- TOAST ----
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ---- INIT ----
+renderMenu('starters');
+renderFAQ();
+renderReviews();
+setTimeout(() => {
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>obs.observe(el));
+},100);
+</script>
+</body>
+</html>
